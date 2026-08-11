@@ -2,6 +2,9 @@ open module orc {
     requires beast.pkgmgmt;
     requires beast.base;
     requires org.apache.commons.statistics.distribution;
+    requires org.phylospec.core;
+    requires org.phylospec.beast3;
+    requires java.xml;
 
 
     exports orc.consoperators;
@@ -66,6 +69,7 @@ open module orc {
         orc.ner.NEROperator_dCE,
         orc.operators.MetaNEROperator,
         orc.operators.SampleFromPriorOperator;
-}
 
+    provides org.phylospec.tiling.TileLibrary with orc.phylospec.ORCTileLibrary;
+}
 
